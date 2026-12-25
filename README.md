@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07628](https://hexagonmath.org/2612.07628).
 
 A square matrix A can describe a system of quantities that push each other up or down. The matrix exp(tA) then
 says how the state at time t depends on the state at the start. If all entries of exp(tA) are positive, every
