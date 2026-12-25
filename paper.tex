@@ -1,0 +1,643 @@
+% Sign patterns with one negative entry outside the diagonal and eventual exponential positivity. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sign patterns with one negative entry outside the diagonal and eventual exponential positivity}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.4in}
+\setlength{\oddsidemargin}{0.05in}
+\setlength{\evensidemargin}{0.05in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[One negative entry and eventual exponential positivity]{Sign patterns with one negative entry outside the diagonal and eventual exponential positivity}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{15B35, 15A16, 15B48, 05C50}
+\keywords{sign pattern, matrix exponential, eventually exponentially positive matrix, $M$-matrix, digraph}
+
+\begin{document}
+
+\begin{abstract}
+A real square matrix $A$ is eventually exponentially positive if all entries of $e^{\tau A}$ are positive for all large $\tau$. A sign
+pattern requires this property if every real matrix with these signs has it. Irreducible patterns without negative entries outside the
+diagonal require it. The theorem of Ellison, Hogben and Tsatsomeros (2010) that there are no others needs an additional assumption. We
+characterize, for every order, the patterns with exactly one negative entry outside the diagonal that require eventual exponential
+positivity. There are four conditions on the digraph of the positive entries and the signs on the diagonal. The last one concerns nested
+paths through vertices with negative diagonal entries, and it matters only from order six on. The proof reduces the question to the sign of
+the imaginary part of an entry of $(N+iI)^{-1}$, where $N$ is an $M$-matrix with a given digraph. For patterns with several negative
+entries we give a complete answer if the pairs of opposite signs lie far enough apart, and the complete lists of orders four and five.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A real square matrix $A$ is \emph{eventually exponentially positive} (EEP) if there is a $\tau_0$ such that all entries of $e^{\tau A}$ are positive
+for all $\tau\ge\tau_0$. It is \emph{eventually exponentially nonnegative} (EEN) if all entries are nonnegative for all $\tau\ge\tau_0$. A \emph{sign
+pattern} is a square array $S=(S_{ij})$ of signs $+$, $-$ and $0$, and $\QQ(S)$ is the set of all real matrices $A=(a_{ij})$ such that every $a_{ij}$
+has the sign $S_{ij}$. The pattern $S$ \emph{requires} a property if every matrix in $\QQ(S)$ has it.
+
+If $S$ is irreducible and has no negative entry outside the diagonal, then $S$ requires EEP. Theorem 2.9 of Ellison, Hogben and Tsatsomeros \cite{EHT}
+says that there are no other sign patterns of order at least $2$ with this property. In the companion paper \cite{I} we showed that this is true for
+patterns without \emph{mixed pairs}, which are pairs of indices $s\ne t$ such that one of the entries $S_{st}$ and $S_{ts}$ is positive and the other
+one is negative, and false in general. The smallest example has the rows $(0,+,-)$, $(0,0,+)$ and $(+,0,0)$. The necessary conditions in \cite{I},
+which extend conditions of Erickson \cite{E}, are not sufficient, and \cite[Section 8]{I} asks which patterns with mixed pairs require EEP. Here we
+answer this for patterns with exactly one negative entry outside the diagonal. Sections \ref{sec:separated} and \ref{sec:small} have results for
+several negative entries. Related work on a weaker property, algebraic positivity, is discussed in \cite[Section 1.4]{I}.
+
+\subsection{The main theorem}
+
+Let $S$ be a sign pattern of order $n\ge2$ with exactly one negative entry outside the diagonal, $S_{st}=-$ with $s\ne t$. Let $D$ be the digraph with
+the vertices $1,\dots,n$ and an arc $(j,k)$ for every positive entry $S_{jk}$ with $j\ne k$. So neither the negative entry nor the diagonal entries
+belong to $D$. A vertex $j$ is \emph{bound} if $S_{jj}=-$, and \emph{free} if $S_{jj}$ is $0$ or $+$. The vertices other than $s$ and $t$ are the
+\emph{inner} vertices. All vertices of a path are different, and a single vertex is a path, too.
+
+A \emph{descent} is a sequence $P_1,\dots,P_m$, $m\ge1$, of pairwise disjoint paths of $D$ whose vertices are bound inner vertices, such that
+\begin{enumerate}
+\item[(1)] $D$ has an arc from $s$ to the first vertex of $P_1$ and an arc from the last vertex of $P_1$ to $t$, and
+\item[(2)] for $2\le l\le m$, $D$ has an arc from a vertex of $P_{l-1}$ to the first vertex of $P_l$ and an arc from the last vertex of $P_l$ to a
+vertex of $P_{l-1}$.
+\end{enumerate}
+
+\begin{theorem}\label{thm:main}
+Let $S$ have exactly one negative entry outside the diagonal, $S_{st}=-$. Then $S$ requires eventual exponential positivity if and only if the
+following conditions hold.
+\begin{enumerate}
+\item[(A)] $D$ is strongly connected, $(t,s)$ is an arc of $D$, and it is the only arc that leaves $t$ and the only arc that enters $s$.
+\item[(B)] $S_{ss}$ and $S_{tt}$ are not positive.
+\item[(C)] Some inner vertex is free.
+\item[(D)] In every descent all paths have at most two vertices.
+\end{enumerate}
+If $S$ is irreducible and one of them fails, then $S$ does not even require eventual exponential nonnegativity.
+\end{theorem}
+
+The conditions (A), (B) and (C) follow from the necessary conditions in \cite{I}. New are (D) and the sufficiency. A path with three vertices in a
+descent needs three bound inner vertices, so by (C) the condition (D) can fail only for $n\ge6$. For $n\le5$ the patterns are given by (A), (B) and
+(C), and there are $48$, $6912$ and $3340480$ of them for $n=3$, $4$ and $5$. If every path of $D$ from $s$ to $t$ has a free inner vertex, then there
+are no descents. This is the family of \cite[Theorem 4.1]{I}.
+
+For example, a path from $s$ to $t$ whose inner vertices are all bound has at most two inner vertices by (D). If it has only one, $a$, then a cycle of
+bound vertices through $a$ has length at most $3$.
+
+\subsection{Examples}\label{sec:examples}
+
+Figure \ref{fig:one} shows the digraph $D$ for five patterns. The first one satisfies all conditions, so it requires EEP. Its only descent consists of
+the path with the vertex $1$. Each of the others violates exactly one condition.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=0.8,f/.style={circle,draw,inner sep=1.5pt},b/.style={circle,draw,fill,inner sep=1.5pt}]
+\node[f,label=left:{$s$}] (s) at (0,0) {};
+\node[f,label=right:{$t$}] (t) at (2,0) {};
+\node[b,label=above:{$1$}] (a) at (1,1) {};
+\node[f,label=below:{$2$}] (c) at (1,-1) {};
+\draw[->] (s) to (a);
+\draw[->] (a) to (t);
+\draw[->] (s) to (c);
+\draw[->] (c) to (t);
+\draw[->] (t) to[bend left=14] (s);
+\draw[->,dashed] (s) to[bend left=14] (t);
+\node[font=\small] at (1,-2.1) {(a) requires EEP};
+\begin{scope}[xshift=3.7cm]
+\node[f,label=left:{$s$}] (s) at (0,0) {};
+\node[f,label=right:{$t$}] (t) at (2,0) {};
+\node[f,label=above:{$1$}] (a) at (1,1) {};
+\draw[->] (s) to (a);
+\draw[->] (a) to[bend left=14] (t);
+\draw[->] (t) to[bend left=14] (a);
+\draw[->] (t) to[bend left=14] (s);
+\draw[->,dashed] (s) to[bend left=14] (t);
+\node[font=\small] at (1,-2.1) {(b) violates (A)};
+\end{scope}
+\begin{scope}[xshift=7.4cm]
+\node[f,label=left:{$s$}] (s) at (0,0) {};
+\node[f,label=right:{$t$},label=below:{$+$}] (t) at (2,0) {};
+\node[f,label=above:{$1$}] (a) at (1,1) {};
+\draw[->] (s) to (a);
+\draw[->] (a) to (t);
+\draw[->] (t) to[bend left=14] (s);
+\draw[->,dashed] (s) to[bend left=14] (t);
+\node[font=\small] at (1,-2.1) {(c) violates (B)};
+\end{scope}
+\begin{scope}[xshift=11.1cm]
+\node[f,label=left:{$s$}] (s) at (0,0) {};
+\node[f,label=right:{$t$}] (t) at (2,0) {};
+\node[b,label=above:{$1$}] (a) at (1,1) {};
+\draw[->] (s) to (a);
+\draw[->] (a) to (t);
+\draw[->] (t) to[bend left=14] (s);
+\draw[->,dashed] (s) to[bend left=14] (t);
+\node[font=\small] at (1,-2.1) {(d) violates (C)};
+\end{scope}
+\begin{scope}[xshift=14.8cm]
+\node[f,label=left:{$s$}] (s) at (0,0) {};
+\node[f,label=right:{$t$}] (t) at (3,0) {};
+\node[b,label=above:{$1$}] (a) at (0.6,0.9) {};
+\node[b,label=above:{$2$}] (b) at (1.5,1.1) {};
+\node[b,label=above:{$3$}] (c) at (2.4,0.9) {};
+\node[f,label=below:{$4$}] (e) at (1.5,-1) {};
+\draw[->] (s) to (a);
+\draw[->] (a) to (b);
+\draw[->] (b) to (c);
+\draw[->] (c) to (t);
+\draw[->] (s) to (e);
+\draw[->] (e) to (t);
+\draw[->] (t) to[bend left=10] (s);
+\draw[->,dashed] (s) to[bend left=10] (t);
+\node[font=\small] at (1.5,-2.1) {(e) violates (D)};
+\end{scope}
+\end{tikzpicture}
+\caption{The digraph $D$ (solid arcs) and the negative entry (dashed). Filled vertices are bound, open vertices are free. The diagonal entry of
+a free vertex is $0$, except for the vertex $t$ in (c), where it is positive.}\label{fig:one}
+\end{figure}
+
+With the vertices in the order $s,1,\dots,t$ the matrices
+\[
+  \begin{pmatrix}0&1&-10\\0&0&10\\1&10&0\end{pmatrix},\quad
+  \begin{pmatrix}0&1&-10\\0&0&1\\1&0&10\end{pmatrix},\quad
+  \begin{pmatrix}0&1&-4\\0&-1&1\\1&0&0\end{pmatrix},\quad
+  \begin{pmatrix}0&7&0&0&1&-80\\0&-4&7&0&0&0\\0&0&-4&7&0&0\\0&0&0&-4&0&7\\0&0&0&0&0&1\\1&0&0&0&0&0\end{pmatrix}
+\]
+have the patterns (b), (c), (d) and (e), and they are not EEP. For the first two the rightmost eigenvalue $h$ is real ($9.54\dots$ and $8.88\dots$),
+but its right eigenvector $x$ has entries of different signs: for (c) the last row gives $x_s=(h-10)x_t$. For the other two the rightmost eigenvalues
+are not real: (d) has the eigenvalues $-0.10\dots\pm1.95\dots i$ and $-0.78\dots$, and (e) has the eigenvalues $0.035\dots\pm9.07\dots i$ and only one
+positive eigenvalue, $0.023\dots$.
+
+\section{Tools and the first three conditions}\label{sec:tools}
+
+\begin{lemma}\label{lem:pf}
+Let $A$ be a real matrix of order $n\ge2$.
+\begin{enumerate}
+\item[(a)] $A$ is EEP if and only if it has a simple real eigenvalue $h$ with positive right and left eigenvectors, and all other eigenvalues have
+real part less than $h$.
+\item[(b)] If $A$ has a nonreal eigenvalue whose real part is larger than every real eigenvalue of $A$, then $A$ is not EEN.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is known \cite[Proposition 1.6]{ACE}. (b) Let $\varrho$ be the largest real part of an eigenvalue of $A$. If $e^{\tau A}\ge0$ for all large
+$\tau$, then by the theorem of Perron and Frobenius $e^{\tau\varrho}$ is an eigenvalue of $e^{\tau A}$ for all large $\tau$. So
+$\tau\omega\in2\pi\mathbb Z$ for some eigenvalue $\varrho+i\omega$ of $A$, where $\omega\ne0$ by assumption. For each of the finitely many $\omega$
+this holds only for a discrete set of numbers $\tau$, a contradiction.
+\end{proof}
+
+We say that a real matrix $A_0$ \emph{fits} a sign pattern $S$ if every nonzero entry of $A_0$ has the sign that $S$ has at this place.
+
+\begin{lemma}\label{lem:fit}
+If a matrix $A_0$ that fits $S$ has a nonreal eigenvalue whose real part is larger than every real eigenvalue of $A_0$, then $S$ does not require EEN.
+\end{lemma}
+
+\begin{proof}
+We replace the zeros of $A_0$ at the places of nonzero entries of $S$ by small numbers with the right signs. If they are small enough, the new matrix
+$A\in\QQ(S)$ has a nonreal eigenvalue near the given one, and every real eigenvalue of $A$ is near a real eigenvalue of $A_0$. So Lemma
+\ref{lem:pf}(b) applies to $A$.
+\end{proof}
+
+The next lemma holds for any number of negative entries. The digraph $D$ and free vertices are defined as in the introduction.
+
+\begin{lemma}\label{lem:abc}
+Let $S$ be an irreducible sign pattern of order at least $2$ that requires EEN, and let $S_{st}=-$ with $s\ne t$.
+\begin{enumerate}
+\item[(a)] $D$ is strongly connected, $(t,s)$ is an arc of $D$, and it is the only arc that leaves $t$ and the only arc that enters $s$.
+\item[(b)] $S_{ss}$ and $S_{tt}$ are not positive, and some vertex other than $s$ and $t$ is free.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma$ be the digraph of all nonzero entries of $S$ outside the diagonal. It is strongly connected. By \cite[Lemma 5.1]{I} the following holds.
+(i) Every cycle of $\Gamma$ consists of positive arcs or is a mixed pair. (ii) If $S_{st}=-$ and $S_{ts}=+$, then there is a path of positive arcs
+from $s$ to $t$, the arc $(t,s)$ is the only path from $t$ to $s$ in $\Gamma$, and some vertex other than $s$ and $t$ is free. (iii) If $S_{st}=-$
+with $s\ne t$, and $Z$ is a cycle of positive arcs or a vertex with a positive diagonal entry, then $Z$ contains both of $s$ and $t$ or none of them.
+
+The arc $(s,t)$ of $\Gamma$ lies on a cycle, which is a mixed pair by (i). So $S_{ts}=+$. By (ii) every negative arc of $\Gamma$ can be replaced by a
+path of positive arcs. So $D$ is strongly connected. Let $(t,w)$ be an arc of $D$ with $w\ne s$, and let $P$ be a path of $D$ from $w$ to $s$. By (ii)
+$P$ passes through $t$, since otherwise $t,w,\dots,s$ would be a second path from $t$ to $s$. The part of $P$ from $w$ to $t$ and the arc $(t,w)$ form
+a cycle that contains $t$ but not $s$, against (iii). For the arcs that enter $s$ we use the transposed pattern. This proves (a). The statement (b) is
+contained in (iii) and (ii).
+\end{proof}
+
+A \emph{nonsingular $M$-matrix} is a matrix $N=\kappa I-P$ with $P\ge0$ such that $\kappa$ is larger than the spectral radius of $P$. We use the
+following facts \cite[Chapter 6]{BP}. The diagonal entries of $N$ are positive, $N^{-1}\ge0$, all eigenvalues of $N$ have positive real part, and
+principal submatrices of $N$ and their Schur complements in $N$ are nonsingular $M$-matrices. Conversely, a matrix whose entries outside the diagonal
+are not positive is a nonsingular $M$-matrix if it has a principal submatrix such that this submatrix and its Schur complement are nonsingular
+$M$-matrices. Since $e^{-\sigma N}=e^{-\sigma\kappa}e^{\sigma P}\ge0$ for $\sigma\ge0$, we have for real $\eta$
+\begin{equation}\label{eq:laplace}
+  (N+i\eta I)^{-1}=\int_0^\infty e^{-i\eta\sigma}e^{-\sigma N}\,d\sigma,\qquad\text{hence}\qquad \bigl|(N+i\eta I)^{-1}\bigr|\le N^{-1}
+\end{equation}
+entry by entry.
+
+\section{\texorpdfstring{$M$}{M}-matrices and descents}\label{sec:descents}
+
+Let $Y$ be a finite digraph without loops, and let $\MM(Y)$ be the set of all nonsingular $M$-matrices $N=(n_{jk})$, indexed by the vertices of $Y$,
+such that for $j\ne k$ we have $n_{jk}<0$ if $(j,k)$ is an arc of $Y$, and $n_{jk}=0$ otherwise. Let $w$ be a vertex of $Y$. A \emph{descent from $w$}
+is a sequence $P_1,\dots,P_m$, $m\ge1$, of pairwise disjoint paths of $Y-w$ such that there are an arc from $w$ to the first vertex of $P_1$ and an
+arc from the last vertex of $P_1$ to $w$, and such that (2) in the introduction holds with $Y$ in place of $D$. We call $Y$ \emph{tame at $w$} if in
+every descent from $w$ all paths have at most two vertices.
+
+A pair $(a,b)$ of vertices of $Y-w$ is a \emph{$w$-pair} if $(w,a)$ and $(b,w)$ are arcs and $Y-w$ has a path from $a$ to $b$. Here $a=b$ is allowed.
+If $(a,b)$ is an arc of a digraph $H$, let $H/ab$ be the digraph in which $a$ and $b$ are contracted to one vertex $ab$, where arcs between $a$ and
+$b$ and multiple arcs are dropped. Then the following holds.
+\begin{equation}\label{eq:rec}
+\begin{aligned}
+  &\text{$Y$ is tame at $w$ if and only if for every $w$-pair $(a,b)$ one of the following holds:}\\
+  &\text{$a=b$, and $Y-w$ is tame at $a$;}\\
+  &\text{$a\ne b$, the arc $(a,b)$ is the only path from $a$ to $b$ in $Y-w$, and $(Y-w)/ab$ is tame at $ab$.}
+\end{aligned}
+\end{equation}
+Indeed, the possible first paths $P_1$ are the paths of $Y-w$ from $a$ to $b$ for the $w$-pairs $(a,b)$. If they all have at most two vertices, then
+for $a\ne b$ the arc $(a,b)$ is the only one, and the sequences $P_2,\dots,P_m$ that continue $P_1$ are the descents of $Y-w$ from $a$, or those of
+$(Y-w)/ab$ from $ab$.
+
+\begin{lemma}\label{lem:tame}
+The following statements are equivalent.
+\begin{enumerate}
+\item[(i)] $Y$ is tame at $w$.
+\item[(ii)] $\im\bigl((N+iI)^{-1}\bigr)_{ab}\le0$ for all $N\in\MM(Y-w)$ and all $w$-pairs $(a,b)$.
+\item[(iii)] $\im d(N)\ge0$ for all $N\in\MM(Y)$, where $d(N)=1/\bigl((N+iI)^{-1}\bigr)_{ww}$.
+\end{enumerate}
+If they hold, then $\im d(N)\ge1$ in \textup{(iii)}.
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of vertices of $Y$. If $w$ is the only vertex, all statements hold, with $d(N)=n_{ww}+i$. Let $Y$ have more vertices.
+For $N\in\MM(Y)$ let $N'$ be the matrix without the row and the column $w$. Then
+\begin{equation}\label{eq:d}
+  d(N)=n_{ww}+i-\sum_{a,b\ne w}n_{wa}\bigl((N'+iI)^{-1}\bigr)_{ab}n_{bw}.
+\end{equation}
+Here $n_{wa}n_{bw}\ge0$, and only $w$-pairs $(a,b)$ contribute, because the entry $(a,b)$ of $(N'+iI)^{-1}$ is $0$ if there is no path from $a$ to $b$
+in $Y-w$. By \eqref{eq:laplace} and since the Schur complement of $N'$ in $N$ is positive,
+\begin{equation}\label{eq:repos}
+  \re d(N)\ge n_{ww}-\sum_{a,b\ne w}n_{wa}(N'^{-1})_{ab}n_{bw}>0.
+\end{equation}
+
+(ii) implies (iii), with $\im d(N)\ge1$, by \eqref{eq:d}. (iii) implies (ii): suppose that $\im((N'+iI)^{-1})_{ab}=\delta>0$ for some $N'\in\MM(Y-w)$
+and a $w$-pair $(a,b)$. For $\lambda>0$ let $N$ have the block $N'$, the entries $n_{wa}=n_{bw}=-\lambda$, the entry $-1$ at the other arcs that begin
+or end in $w$, and $n_{ww}=1+\sum n_{wj}(N'^{-1})_{jk}n_{kw}$. The Schur complement of $N'$ in $N$ is $1$, so $N\in\MM(Y)$. By \eqref{eq:d} $\im
+d(N)=1-\delta\lambda^2+O(\lambda)$ for $\lambda\to\infty$, and this is negative for large $\lambda$, against (iii).
+
+(i) implies (ii): let $(a,b)$ be a $w$-pair and $N'\in\MM(Y-w)$. If $a=b$, then $Y-w$ is tame at $a$ by \eqref{eq:rec}. By the induction hypothesis
+(iii) holds for $Y-w$ and $a$ with $\im\ge1$, so $\im((N'+iI)^{-1})_{aa}<0$. Let $a\ne b$. Let $R$ be the set of the vertices of $Y-w$ other than $a$
+and $b$, let $N''$ be the block of $N'$ with the index set $R$, and $K=(N''+iI)^{-1}$. The Schur complement of $N''+iI$ in $N'+iI$ has the entries
+\begin{equation}\label{eq:schur}
+\begin{aligned}
+  \sigma_{aa}&=n_{aa}+i-\sum n_{aj}K_{jk}n_{ka},&\quad\sigma_{ab}&=n_{ab}-\sum n_{aj}K_{jk}n_{kb},\\
+  \sigma_{bb}&=n_{bb}+i-\sum n_{bj}K_{jk}n_{kb},&\quad\sigma_{ba}&=n_{ba}-\sum n_{bj}K_{jk}n_{ka},
+\end{aligned}
+\end{equation}
+where $j$ and $k$ run through $R$. By \eqref{eq:rec} the arc $(a,b)$ is the only path from $a$ to $b$ in $Y-w$. So the sum in $\sigma_{ab}$ is $0$,
+$\sigma_{ab}=n_{ab}<0$, and
+\begin{equation}\label{eq:F}
+  \bigl((N'+iI)^{-1}\bigr)_{ab}=\frac{-\sigma_{ab}}{\sigma_{aa}\sigma_{bb}-\sigma_{ab}\sigma_{ba}}=\frac{|n_{ab}|}F,\qquad F=\sigma_{aa}\sigma_{bb}+|n_{ab}|\sigma_{ba}.
+\end{equation}
+By \eqref{eq:rec} the digraph $Y^*=(Y-w)/ab$ is tame at $ab$. Its restriction to the vertices other than $ab$ is the restriction of $Y$ to $R$. By the
+induction hypothesis (ii) holds for $Y^*$ and $ab$: $\im K_{jk}\le0$ if there are an arc from $a$ or $b$ to $j$, an arc from $k$ to $a$ or $b$, and a
+path from $j$ to $k$ in $R$. Without such a path $K_{jk}=0$. So $\im\sigma_{aa}\ge1$, $\im\sigma_{bb}\ge1$ and $\im\sigma_{ba}\ge0$. As in
+\eqref{eq:repos}, $\re\sigma_{aa}>0$ and $\re\sigma_{bb}>0$. Therefore $\im F\ge\re\sigma_{aa}\im\sigma_{bb}+\im\sigma_{aa}\re\sigma_{bb}>0$, and
+$\im(|n_{ab}|/F)<0$.
+
+(ii) implies (i): we verify the condition in \eqref{eq:rec} for a $w$-pair $(a,b)$. If $a=b$, then (ii) says that (iii) holds for $Y-w$ and $a$. By
+the induction hypothesis $Y-w$ is tame at $a$. Let $a\ne b$. We first show that $(a,b)$ is the only path from $a$ to $b$ in $Y-w$. Suppose that there
+is one with $k\ge3$ vertices. Let $\varphi=5\pi/(4k)$, so $0<\varphi<\pi/2$. For $\varepsilon\ge0$ let $N_\varepsilon$ have the diagonal entries
+$\cot\varphi$, the entries $-1$ at the arcs of the path, $-\varepsilon$ at the other arcs of $Y-w$, and zeros elsewhere. The matrix $N_0$ is
+triangular for a suitable order of the vertices, so it is a nonsingular $M$-matrix, and $N_\varepsilon\in\MM(Y-w)$ for small $\varepsilon>0$. The
+entry $(a,b)$ of $(N_0+iI)^{-1}$ is $(\cot\varphi+i)^{-k}$. It has the argument $-5\pi/4$ and so a positive imaginary part. For small $\varepsilon>0$
+the same is true for $N_\varepsilon$, against (ii).
+
+It remains to show that $(Y-w)/ab$ is tame at $ab$. Otherwise, by the induction hypothesis, (ii) fails for this digraph. So with $R$ as above there
+are a matrix $N''\in\MM(Y|_R)$, where $Y|_R$ is the restriction of $Y$ to $R$, and $j,k\in R$ such that there are an arc from $a$ or $b$ to $j$ and an
+arc from $k$ to $a$ or $b$, and $\im K_{jk}>0$ for $K=(N''+iI)^{-1}$. In particular there is a path from $j$ to $k$ in $R$. The arcs $(a,j)$ and
+$(k,b)$ do not both exist, since $(a,b)$ is the only path from $a$ to $b$. So one of the three cases below holds. Let $\gamma=(N''^{-1})_{jk}$. Then
+$\gamma\ge|K_{jk}|>0$ by \eqref{eq:laplace}. In each case we define a matrix $N_0$ with the block $N''$, with $n_{ab}=-1$, two more nonzero entries
+$-\lambda$ and the diagonal entries $n_{aa},n_{bb}$. We show that $N_0$ is a nonsingular $M$-matrix, by looking at the Schur complement of $N''$, and
+that $\im F<0$ in \eqref{eq:F}. If we replace the zeros of $N_0$ at the other arcs of $Y-w$ by small negative numbers, we get a matrix in $\MM(Y-w)$,
+and by \eqref{eq:F} and continuity it contradicts (ii).
+
+\emph{Case 1: $(a,j)$ and $(k,a)$ are arcs.} Let $n_{aj}=n_{ka}=-\lambda$ and $n_{aa}=1+\lambda^2\gamma$. The Schur complement has the rows $(1,-1)$
+and $(0,n_{bb})$. We have $\sigma_{ba}=0$, $\sigma_{bb}=n_{bb}+i$ and $\im\sigma_{aa}=1-\lambda^2\im K_{jk}$. We choose $\lambda$ so large that this
+is negative, and then $n_{bb}$ so large that $\im F=\re\sigma_{aa}+n_{bb}\im\sigma_{aa}<0$.
+
+\emph{Case 2: $(b,j)$ and $(k,b)$ are arcs.} This is Case 1 with $a$ and $b$ exchanged: $n_{bj}=n_{kb}=-\lambda$, $n_{bb}=1+\lambda^2\gamma$, and
+$n_{aa}$ is large. The Schur complement has the rows $(n_{aa},-1)$ and $(0,1)$.
+
+\emph{Case 3: $(b,j)$ and $(k,a)$ are arcs.} Let $n_{aa}=n_{bb}=\nu$ and $n_{bj}=n_{ka}=-\lambda$ with $\lambda^2=\nu^2/(2\gamma)$. The Schur
+complement has the rows $(\nu,-1)$ and $(-\lambda^2\gamma,\nu)$. Its determinant is $\nu^2/2$, and it is a nonsingular $M$-matrix. Here
+$F=(\nu+i)^2-\lambda^2K_{jk}$, and $\im F=2\nu-\nu^2\im K_{jk}/(2\gamma)$ is negative for large $\nu$.
+\end{proof}
+
+\section{Separated mixed pairs}\label{sec:separated}
+
+We prove Theorem \ref{thm:main} together with a statement for several negative entries. Let $S$ have order at least $2$ and at least one negative
+entry outside the diagonal. We assume that $D$ satisfies Lemma \ref{lem:abc}(a) for every negative entry $S_{st}$ outside the diagonal, that $S_{ss}$
+and $S_{tt}$ are never positive for these entries, and that no two of them have a common index. By Lemma \ref{lem:abc} the first two assumptions are
+necessary. We contract every arc $(t,s)$ of $D$ with $S_{st}=-$ to one vertex, which we call a \emph{pair node}. The other vertices are called
+\emph{single}. Let $D'$ be this digraph, and let $H$ be its restriction to the pair nodes and the bound single vertices. A \emph{cluster} is a strong
+component of $H$ that contains a pair node. We assume that every cluster contains exactly one pair node. Let $D''$ be the digraph that arises from
+$D'$ if every cluster is contracted to one vertex. Loops and multiple arcs are dropped in $D'$ and $D''$.
+
+\begin{theorem}\label{thm:separated}
+Under these assumptions $S$ requires EEP if and only if the following conditions hold.
+\begin{enumerate}
+\item[(C$'$)] Some single vertex is free.
+\item[(D$'$)] Every cluster is tame at its pair node.
+\item[(E$'$)] Every cycle of $D''$ contains at least as many free vertices as clusters.
+\end{enumerate}
+If one of them fails, then $S$ does not even require EEN.
+\end{theorem}
+
+A cycle of $D''$ that contains a cluster contains a free vertex, since otherwise it would lie in $H$ and hence in the cluster. So (E$'$) says nothing
+new if there is only one negative entry. Before the proof we give two examples and deduce Theorem \ref{thm:main}.
+
+(1) Let $D$ be a cycle of length $n$, let the diagonal of $S$ be $0$, and let the negative entries of $S$ be at the places $(k,j)$ for $m\ge1$
+pairwise disjoint arcs $(j,k)$ of $D$. Then $D''=D'$ is a cycle with $m$ clusters and $n-2m$ free vertices, and $S$ requires EEP if and only if
+$n\ge3m$.
+
+(2) Let $D$ have the vertices $a_1,t_1,s_1,a_2,t_2,s_2,v$ and the arcs of the cycles $a_1,t_1,s_1$ and $a_2,t_2,s_2$ and $a_1,v,a_2$. Let
+$S_{s_1t_1}=S_{s_2t_2}=-$, let $a_1$ and $a_2$ be bound, and let the other diagonal entries be $0$. Then $D''$ is a cycle with two clusters and one
+free vertex. So $S$ does not require EEP. Tests with random matrices do not show this: $300$ of them were all EEP. The file \file{matrices.json}
+(Section \ref{sec:programs}) contains a matrix with this pattern that is not EEP.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let $S$ be irreducible with exactly one negative entry $S_{st}$ outside the diagonal. If $S$ requires EEN, then (A), (B) and (C) hold by Lemma
+\ref{lem:abc}. If (A) and (B) hold, then the assumptions above are satisfied, (C$'$) is the same as (C), and (E$'$) holds. The vertices of a descent
+lie in the cluster of the pair node, and so (D$'$) is the same as (D). So by Theorem \ref{thm:separated} each of the properties EEP and EEN is
+required if and only if (A) to (D) hold. A pattern that is not irreducible does not require EEP and violates (A).
+\end{proof}
+
+\subsection{Preparation}\label{sec:prep}
+
+Let $A\in\QQ(S)$. For a pair node $w$ that comes from the arc $(t,s)$ let $b_w=a_{ts}$, $c_w=-a_{st}$, $p_w=-a_{ss}$, $q_w=-a_{tt}$ and
+$F_w(z)=(z+p_w)(z+q_w)+b_wc_w$. For a single vertex $j$ let $F_j(z)=z-a_{jj}$. For nodes $N\ne N'$ of $D'$ let $f(N,N')$ be the entry of $A$ at the
+arc of $D$ from $N$ to $N'$, multiplied by $b_N$ if $N$ is a pair node, and $0$ if there is no such arc. An arc of $D$ between different nodes that
+begins at a pair node begins at its vertex $s$, and one that ends at a pair node ends at its vertex $t$. Let $\ell$ be the maximum of $0$ and the
+diagonal entries of $A$. Let $\re z>\ell$ and $Ax=zx$ with $x\ne0$. We put $W_j=x_j$ for single vertices and $W_w=x_t$ for pair nodes. The row $t$ of
+$A$ gives $b_wx_s=(z+q_w)x_t$. With this the other rows give
+\begin{equation}\label{eq:nodes}
+  F_N(z)W_N=\sum_{N'}f(N,N')W_{N'}\qquad\text{for all nodes $N$.}
+\end{equation}
+So $W\ne0$, and conversely every solution $W\ne0$ of \eqref{eq:nodes} gives an eigenvector. We have $F_N(z)\ne0$ for all $N$, because the zeros of
+$F_w$ have real part at most $0$.
+
+For real $\xi>\ell$ let $R(\xi)$ be the matrix with the entries $f(N,N')/F_N(\xi)$. It is nonnegative and irreducible, and its positive entries are
+strictly decreasing and tend to $0$ for $\xi\to\infty$. So its spectral radius $\varrho(\xi)$ is continuous and strictly decreasing with the limit
+$0$. Suppose that (C$'$) holds. Then $F_j(\ell)=0$ for some single vertex $j$. This vertex lies on a cycle of $D'$, of length $k$ say, and
+$\varrho(\xi)^k$ is at least the product of the entries of $R(\xi)$ along this cycle. So $\varrho(\xi)\to\infty$ as $\xi$ decreases to $\ell$, and
+there is exactly one $h>\ell$ with $\varrho(h)=1$. By the theorem of Perron and Frobenius \eqref{eq:nodes} has a positive solution for $z=h$, unique
+up to a factor. So $h$ is an eigenvalue of $A$ with a positive right eigenvector $x$ and an eigenspace of dimension $1$. In the same way $A^T$ has a
+positive eigenvector $y$ for an eigenvalue $h'>\ell$. We have $h'=h$, because $h'y^Tx=y^TAx=hy^Tx$, and since $y^Tx>0$, $h$ is a simple eigenvalue.
+There is no real eigenvalue $z>h$, because then \eqref{eq:nodes} would give $|W|\le R(z)|W|$ and $\varrho(z)\ge1$. This section does not use that
+every cluster contains only one pair node.
+
+\subsection{The conditions are sufficient}\label{sec:sufficient}
+
+Let the conditions hold and $A\in\QQ(S)$. Let $P>0$ be a vector with $R(h)P=P$. Suppose that $z=\xi+i\eta\ne h$ is an eigenvalue with $\xi\ge h$. It
+is not real, and we may assume $\eta>0$. Let $W\ne0$ be as in \eqref{eq:nodes} and $V_N=|W_N|/P_N$. Since $R(\xi)\le R(h)$, we have $R(\xi)P\le P$.
+For a single vertex $j$ outside of the clusters \eqref{eq:nodes} gives $|W_j|\le\varrho_j\sum R(\xi)_{jN'}P_{N'}V_{N'}$ with
+$\varrho_j=(\xi-a_{jj})/|z-a_{jj}|$, and so
+\begin{equation}\label{eq:single}
+  V_j\le\varrho_j\max\{V_{N'}:f(j,N')>0\},\qquad\varrho_j<1,\qquad\varrho_j\le\xi/|z|\text{ if $j$ is free}.
+\end{equation}
+The last inequality holds because $a_{jj}\ge0$ and $\kappa/\sqrt{\kappa^2+\eta^2}$ increases with $\kappa>0$.
+
+Now let $C$ be a cluster with the pair node $w$ from the arc $(t,s)$ and the set $B$ of bound vertices. We omit the index $w$ of $b_w$, $F_w$ and so
+on. Let $M$ be the block of $A$ on $B$, let $u_j=a_{sj}$ and $v_j=a_{jt}$ for $j\in B$, and let
+\begin{equation}\label{eq:K}
+  g(z)=u^T(zI-M)^{-1}v,\qquad X(z)=F(z)-b\,g(z),\qquad K(z)=\begin{pmatrix}F(z)&-bu^T\\-v&zI-M\end{pmatrix}.
+\end{equation}
+Since there is a free vertex outside of $C$, the block of $R(\xi)$ on $C$ is a proper principal submatrix of an irreducible matrix with spectral
+radius at most $1$. So its spectral radius is less than $1$. This means that $K(\xi)$ is a nonsingular $M$-matrix. Hence $\xi I-M$ is one, too, and
+$X(\xi)>0$. We claim that, with $\mu=1-i\eta/(2\xi)$,
+\begin{equation}\label{eq:claim}
+  |K(z)^{-1}|\le|\mu|\,K(\xi)^{-1}\qquad\text{entry by entry.}
+\end{equation}
+By \eqref{eq:laplace} $|(zI-M)^{-1}|\le(\xi I-M)^{-1}$, so $|g(z)|\le g(\xi)$. The matrix $N=(\xi I-M)/\eta$ belongs to $\MM(C-w)$, and
+$(zI-M)^{-1}=\eta^{-1}(N+iI)^{-1}$. The products $u_av_b$ that are not $0$ belong to arcs $(w,a)$ and $(b,w)$ of $C$. So (D$'$) and Lemma
+\ref{lem:tame} give $\im g(z)\le0$. Therefore $\re(\mu g(z))=\re g(z)+\frac\eta{2\xi}\im g(z)\le g(\xi)$. From $F(z)=F(\xi)-\eta^2+i\eta(2\xi+p+q)$ we
+get $\re(\mu F(z))=F(\xi)+\eta^2(p+q)/(2\xi)\ge F(\xi)$. Hence $\re(\mu X(z))\ge X(\xi)>0$ and $|X(z)|\ge X(\xi)/|\mu|$. With $G=(zI-M)^{-1}$ we have
+\begin{equation}\label{eq:inverse}
+  K(z)^{-1}=\begin{pmatrix}1/X(z)&b\,u^TG/X(z)\\ Gv/X(z)&G+b\,Gvu^TG/X(z)\end{pmatrix}.
+\end{equation}
+Since $|\mu|\ge1$, the modulus of each entry is at most $|\mu|$ times the same entry for $\xi$. This is \eqref{eq:claim}. Let $V'$ be the maximum of
+$V_{N'}$ over the $N'$ outside of $C$ with $f(N,N')>0$ for some $N$ in $C$, and let $y_N=\sum_{N'\notin C}f(N,N')P_{N'}$ for $N$ in $C$. By
+\eqref{eq:nodes} and \eqref{eq:claim} the part $W_C$ of $W$ satisfies $|W_C|\le|\mu|V'K(\xi)^{-1}y$. The inequality $R(\xi)P\le P$ says that
+$K(\xi)P_C\ge y$, so $P_C\ge K(\xi)^{-1}y$. Therefore $V_N\le|\mu|V'$ for all $N$ in $C$.
+
+For a cluster $C$ let $V_C=\max\{V_N:N\in C\}$ and $\varrho_C=|\mu|$. Then $V_N\le\varrho_N\max V_{N'}$ for every vertex $N$ of $D''$, where the
+maximum is over the arcs $(N,N')$ of $D''$. We start at a vertex with $V_N>0$ and go on along an arc to a vertex where this maximum is attained, until
+a vertex is repeated. This gives a cycle of $D''$ for which the product of the numbers $\varrho_N$ is at least $1$. Let $k$ be the number of its
+clusters. By \eqref{eq:single} the product is less than $1$ if $k=0$. If $k\ge1$, then by (E$'$) it is at most $(|\mu|\xi/|z|)^k$, and
+$|\mu|\xi/|z|=\sqrt{\xi^2+\eta^2/4}/\sqrt{\xi^2+\eta^2}<1$. In both cases we have a contradiction. So all eigenvalues other than $h$ have real part
+less than $h$, and $A$ is EEP by Lemma \ref{lem:pf}(a).
+
+\subsection{The conditions are necessary}\label{sec:necessary}
+
+If one of the conditions fails, we construct a matrix $A_0$ as in Lemma \ref{lem:fit}. If (C$'$) fails, let $A_0$ have the entries $a_{ts}=1$ and
+$a_{st}=-1$ for all mixed pairs, $-1$ on the diagonal at the single vertices, and zeros elsewhere. Its eigenvalues are $\pm i$ and $-1$.
+
+Let (D$'$) fail for a cluster $C$. We use the notation of \eqref{eq:K}. By Lemma \ref{lem:tame} there are $N\in\MM(C-w)$ and $a,a'\in B$ such that
+$(s,a)$ and $(a',t)$ are arcs of $D$ and $\delta=\im G>0$ for $G=((N+iI)^{-1})_{aa'}$. Let $\xi>0$ be smaller than all diagonal entries of $N$, and
+let $M=\xi I-N$, $u_a=v_{a'}=1$, and all other entries of $u$ and $v$ be $0$. Then $g(\xi+i)=G$ and $g(\xi)=(N^{-1})_{aa'}$ do not depend on $\xi$.
+Let
+\[
+  b=\frac{2\xi}\delta,\qquad c=\re G+\frac{1-\xi^2}b,\qquad p=q=0.
+\]
+For small $\xi$ we have $bc=1-\xi^2+b\re G>0$. The matrix with these entries on $C$ fits $S$. Its characteristic polynomial is
+$\det(zI-M)(z^2+bc-b\,g(z))$. For $z=\xi+i$ the second factor is $\xi^2-1+bc-b\re G+i(2\xi-b\delta)=0$. So $\xi+i$ is an eigenvalue. All eigenvalues
+of $M$ have real part less than $\xi$. The function $\zeta^2+bc-b\,g(\zeta)$ is increasing for real $\zeta\ge\xi$, and at $\zeta=\xi$ it is
+$1-b\,(g(\xi)-\re G)$, which is positive for small $\xi$. So there is no real eigenvalue $\zeta\ge\xi$. We fill the matrix up with zeros.
+
+Let (E$'$) fail for a cycle $Z$ of $D''$ with the clusters $C_1,\dots,C_k$, $f<k$ free vertices and $q$ bound vertices. We have seen that $f\ge1$, so
+$k\ge2$. For every arc of $Z$ we choose an arc of $D'$ from which it comes. For each $l$ let $w_l$ be the pair node of $C_l$, which comes from the arc
+$(t_l,s_l)$, let $B_l$ be the set of the bound vertices of $C_l$, and let $N_l$ and $N_l'$ be the nodes of $C_l$ at which $Z$ enters and leaves $C_l$.
+Let $n$ be the order of $S$, $\alpha=1/(2n)$, and let $A_0$ have the following entries: $1$ at $(t_l,s_l)$ and $-c_l<0$ at $(s_l,t_l)$; $-L$ at
+$(j,j)$, $\alpha L$ at the arcs $(j,j')$ and $(j,t_l)$, and $\alpha$ at the arcs $(s_l,j)$ for $j,j'\in B_l$; $-\beta_1,\dots,-\beta_q<0$ on the
+diagonal at the bound vertices of $Z$; $\kappa>0$ at one of the arcs of $Z$ and $1$ at the others; and zeros elsewhere. Let $K_l$, $X_l$, $M_l$ and
+$g_l$ be as in \eqref{eq:K} for $C_l$, and let $T_l(z)$ be the entry $(N_l,N_l')$ of $K_l(z)^{-1}$. By \eqref{eq:nodes}, a number $z$ with $\re z>0$
+and $\det K_l(z)\ne0$ for all $l$ is an eigenvalue of $A_0$ if and only if
+\begin{equation}\label{eq:once}
+  \kappa=\Phi(z),\qquad\Phi(z)=\frac{z^f(z+\beta_1)\cdots(z+\beta_q)}{T_1(z)\cdots T_k(z)}.
+\end{equation}
+
+Let $E_l$ be the $0$-$1$ matrix of the arcs inside of $B_l$ and $H_l=(I-\alpha E_l)^{-1}\ge0$. For $L\to\infty$ the matrix
+$L(zI-M_l)^{-1}=((1+z/L)I-\alpha E_l)^{-1}$ tends to $H_l$. So $(zI-M_l)^{-1}v$, $L\,u^T(zI-M_l)^{-1}$ and $g_l(z)$ tend to limits that do not depend
+on $z$. The first two limits are positive vectors, because in $C_l$ every vertex of $B_l$ is reached from $w_l$ and leads to $w_l$. Let $\gamma_l\ge0$
+be the third limit. We choose $c_l=1+\gamma_l+2\delta\theta_l$ with a small $\delta>0$ and a real $\theta_l$. By \eqref{eq:inverse} $T_l(z)$,
+multiplied by $L$ if $N_l'\in B_l$, tends to $\alpha_l+\alpha_l'/(z^2+1+2\delta\theta_l)$, where $\alpha_l\ge0$ and $\alpha_l'>0$ depend only on
+$C_l$, $N_l$ and $N_l'$. Let $\Phi^0$ be the function in \eqref{eq:once} with these limits in place of the $T_l$. For $z=\delta+i$ we have
+$z^2+1+2\delta\theta_l=2\delta(\theta_l+i)+\delta^2$. So for $\delta\to0$
+\[
+  (2\delta)^{-k}\Phi^0(\delta+i)\to i^f\prod_{j=1}^q(\beta_j+i)\prod_{l=1}^k\frac{\theta_l+i}{\alpha_l'},\qquad
+  \delta^{-f}\Phi^0(\delta)\to\prod_{j=1}^q\beta_j\prod_{l=1}^k\frac1{\alpha_l+\alpha_l'},
+\]
+and $\Phi^0(\delta+i)/\Phi^0(\delta)\to0$, since $k>f$. The arguments of the $\theta_l+i$ can be chosen freely in $(0,\pi)$, those of the $\beta_j+i$
+in $(0,\pi/2)$. So the sum of the arguments of the factors of the first limit can take every value in the open interval from $f\pi/2$ to
+$f\pi/2+q\pi/2+k\pi$. It contains a multiple of $2\pi$: for $f\le3$ it contains $2\pi$, because $k\ge f+1\ge2$ gives $f\pi/2+k\pi\ge5\pi/2$, and for
+$f\ge4$ its length is at least $5\pi$. We choose the $\theta_l$ and $\beta_j$ such that the sum is a multiple of $2\pi$. The argument of $\theta_1+i$
+is strictly decreasing in $\theta_1$. So by continuity, for every small $\delta$ and then every large $L$, there is a value of $\theta_1$ near the
+chosen one such that $\Phi(\delta+i)$ is real and $0<\Phi(\delta+i)<\Phi(\delta)$. We take these values and $\kappa=\Phi(\delta+i)$. Then $\delta+i$
+is an eigenvalue of $A_0$. For real $\zeta\ge\delta$ the matrices $K_l(\zeta)$ are nonsingular $M$-matrices, because $X_l(\zeta)$ increases with
+$\zeta$ and $X_l(\delta)$ is close to $1$. The entries of their inverses do not increase with $\zeta$. So $\Phi(\zeta)\ge\Phi(\delta)>\kappa$, and
+$\zeta$ is not an eigenvalue of $A_0$. This completes the proof of Theorem \ref{thm:separated}.
+
+\section{Orders four and five}\label{sec:small}
+
+\begin{proposition}\label{prop:tree}
+Let $S$ satisfy the assumptions of Section \textup{\ref{sec:separated}}, but let the clusters contain any number of pair nodes. If all cycles of $D'$
+have length $2$, then $S$ requires EEP if and only if some single vertex is free.
+\end{proposition}
+
+\begin{proof}
+The condition is necessary by the first paragraph of Section \ref{sec:necessary}. Let some single vertex be free, let $A\in\QQ(S)$, and let $h$ be as
+in Section \ref{sec:prep}. Suppose that $z=\xi+i\eta$ is an eigenvalue with $\xi\ge h$ and $\eta>0$, and let $W\ne0$ be as in \eqref{eq:nodes}. Every
+arc of $D'$ lies on a cycle, so its reverse is an arc, too, and the pairs of neighbours form a tree. We choose a root. For a node $N$ with the
+children $N_1,\dots,N_k$ let $G_N=F_N(z)-\sum_jf(N,N_j)f(N_j,N)/G_{N_j}$. We have $\im F_N(z)>0$ for all nodes. By induction from the leaves $\im
+G_N\ge\im F_N(z)>0$, because $\im(-1/G)>0$ if $\im G>0$. By \eqref{eq:nodes} $G_NW_N=f(N,N')W_{N'}$ for the parent $N'$ of $N$, and $G_NW_N=0$ for the
+root $N$. So $W=0$, a contradiction. Hence $A$ is EEP by Lemma \ref{lem:pf}(a).
+\end{proof}
+
+\begin{theorem}\label{thm:small}
+Let $S$ be a sign pattern of order $4$ or $5$ with at least two negative entries outside the diagonal. Then $S$ requires EEP if and only if it has
+exactly two such entries, $D$ satisfies Lemma \textup{\ref{lem:abc}(a)} for both of them, $S_{ss}$ and $S_{tt}$ are not positive if $S_{st}$ is one of
+them, and one of the following conditions holds.
+\begin{enumerate}
+\item[(1)] The order is $5$, the two entries have no common index, the fifth vertex is free, and $D$ has no cycle of length $5$.
+\item[(2)] After a permutation of the indices the entries are $S_{21}$ and $S_{32}$, and some vertex other than $1,2,3$ is free or $S_{11}=S_{33}=0$.
+\end{enumerate}
+\end{theorem}
+
+Together with Theorem \ref{thm:main} this gives all patterns of orders $4$ and $5$ that require EEP and have a negative entry outside the diagonal.
+Everything is proved, and only the numbers come from a computation (Section \ref{sec:programs}): for order $4$ there are $6912$ with one such entry
+and $864$ of type (2), and for order $5$ there are $3340480$ with one such entry, $5760$ of type (1) and $142560$ of type (2).
+
+\begin{proof}[Proof that the conditions are necessary]
+Let $S$ require EEP. Lemma \ref{lem:abc} gives the conditions on $D$, $S_{ss}$ and $S_{tt}$. We call the arcs $(t,s)$ of $D$ with $S_{st}=-$ special.
+No other arc leaves $t$ or enters $s$. So the special arcs form disjoint paths, or $D$ is a cycle of special arcs. Suppose that $D$ has a cycle
+through all $n$ vertices that contains two special arcs without a common vertex. Let $A_0$ have the entry $1$ at the arcs of this cycle, but $\frac12$
+at a third arc if $n=4$. Let it have the entries $-1$, $-1$ if $n=4$ and $-9$, $-10$ if $n=5$ at the negative entries that belong to the two special
+arcs, and zeros elsewhere. The characteristic polynomial is $(z^2+1)^2-\frac12$, which has no real zero, or $z(z^2+9)(z^2+10)-1$ as in \cite[Section
+1.4]{I}, which has the only real zero $0.01\dots$ and the zeros $0.04\dots\pm3.17\dots i$. This contradicts Lemma \ref{lem:fit}. So there is no such
+cycle, and $D$ is not a cycle of special arcs. We contract each path of special arcs to a vertex. A cycle of the contracted digraph gives a cycle of
+$D$ that runs through all vertices of the paths that it meets, because the other arcs enter a path only at its first vertex and leave it only at its
+last one. If there were three or more special arcs, or two without a common vertex and $n=4$, the contracted digraph would have at most two vertices,
+and $D$ would have a cycle as above. So there are two special arcs. If they have no common vertex, then $n=5$, and (1) holds by Proposition
+\ref{prop:tree}. Otherwise they are $(1,2)$ and $(2,3)$ after a permutation. If (2) failed, let $A_0$ have the entries $-1$ at $(j,j)$ for $j>3$ and,
+in addition, $-1$, $1$, $-1$ at $(1,1)$, $(2,3)$, $(3,2)$ if $S_{11}=-$, or at $(3,3)$, $(1,2)$, $(2,1)$ if $S_{33}=-$, and zeros elsewhere. The
+eigenvalues are $-1$ and $\pm i$, against Lemma \ref{lem:fit}.
+\end{proof}
+
+\begin{proof}[Proof that the conditions are sufficient]
+If (1) holds, then all cycles of $D'$ have length $2$, and Proposition \ref{prop:tree} applies. Let (2) hold and $A\in\QQ(S)$. We contract the
+vertices $1,2,3$ to one node $K$ and put $W_K=x_1$ and
+\[
+  F_K(z)=(z+p_1)(z+p_2)(z+p_3)+c_1(z+p_3)+c_2(z+p_1)
+\]
+with $p_j=-a_{jj}\ge0$, $c_1=-a_{12}a_{21}>0$ and $c_2=-a_{23}a_{32}>0$. Let $f(K,j)=a_{12}a_{23}a_{3j}$ and $f(j,K)=a_{j1}$ for $j>3$, and
+$f(K,K)=\beta=a_{12}a_{23}a_{31}\ge0$. The first two rows of $Ax=zx$ give $a_{12}x_2=(z+p_1)x_1$ and $a_{12}a_{23}x_3=((z+p_1)(z+p_2)+c_1)x_1$. With
+this the third row is the equation \eqref{eq:nodes} for $K$. All zeros of $F_K$ have real part at most $0$, because $F_K$ is the characteristic
+polynomial of the sum of a real skew-symmetric matrix and the diagonal matrix with the entries $-p_1,-p_2,-p_3$. If no vertex $j>3$ is free, then
+$\ell=p_1=p_3=0$ and $F_K(\ell)=0$. So the arguments in Section \ref{sec:prep} remain true: $A$ has a simple real eigenvalue $h>\ell$ with positive
+right and left eigenvectors and no larger real eigenvalue. Suppose that $z=\xi+i\eta$ is an eigenvalue with $\xi\ge h$ and $\eta>0$, and let $W\ne0$
+and $P$ be as in Section \ref{sec:sufficient}. For a polynomial $q(X)=X^2+2\sigma X+e$ with $\sigma,e\ge0$ we have
+\begin{equation}\label{eq:quadratic}
+  |z\,q(z)|>\xi\,q(\xi),
+\end{equation}
+because with $v=q(\xi)-\eta^2$ and $q(z)=v+2i\eta(\xi+\sigma)$ a calculation gives
+\[
+  |z\,q(z)|^2-\xi^2q(\xi)^2=\eta^2\bigl((v-\xi^2)^2+|z|^2(4(\xi+\sigma)^2-\xi^2)\bigr)>0.
+\]
+
+\emph{Case 1: $p_1=p_3=0$.} Then $F_K(X)=X(X^2+p_2X+c_1+c_2)$, and so $|F_N(z)|>F_N(\xi)$ for all nodes $N$. By \eqref{eq:nodes} $|W|\le R(\xi)|W|$,
+and equality in one row is possible only if both sides are $0$ there. But $R(\xi)$ is irreducible with spectral radius at most $1$, so
+$R(\xi)|W|=|W|>0$. This is a contradiction.
+
+\emph{Case 2: some vertex $j>3$ is free.} Let $M$ be the block of $A$ on the vertices $j>3$. As in Section \ref{sec:sufficient} $\xi I-M$ is a
+nonsingular $M$-matrix, so $zI-M$ is invertible, and $W_K\ne0$. We eliminate the vertices $j>3$ from \eqref{eq:nodes} and from $R(\xi)P\le P$ and get
+\[
+  F_K(z)=\beta+g(z),\qquad F_K(\xi)\ge\beta+g(\xi),\qquad g(z)=a_{12}a_{23}\sum_{j,k>3}a_{3j}\bigl((zI-M)^{-1}\bigr)_{jk}a_{k1}.
+\]
+Let $M=\Lambda+O$ with the diagonal part $\Lambda$. The series $\sum_l((zI-\Lambda)^{-1}O)^l(zI-\Lambda)^{-1}$ converges to $(zI-M)^{-1}$, because it
+converges for $\xi$ and $|z-a_{jj}|\ge\xi-a_{jj}>0$. So $g(z)$ is a sum over walks $j_0,\dots,j_l$ of vertices $j>3$, and the term of a walk is a
+nonnegative number divided by $\prod_i(z-a_{j_ij_i})$. There is at most one bound vertex $w>3$, since $n\le5$. So only the walk that consists of $w$
+contains no free vertex. Let $\beta'/(z+\omega)$ be its term, where $\beta'\ge0$ and $\omega=-a_{ww}>0$, and let $\beta'=0$, $\omega=1$ if there is no
+such $w$. For the sum $g_F$ of all other terms \eqref{eq:single} gives $|g_F(z)|\le(\xi/|z|)g_F(\xi)$. We have $g_F(\xi)>0$, because a path from $3$
+to a free vertex $j>3$ and a path from there to $1$ do not meet $1,2,3$ in between. Let
+\[
+  \Psi(X)=F_K(X)-\beta-\frac{\beta'}{X+\omega}=\frac{U(X)}{X+\omega}.
+\]
+Then $\Psi(z)=g_F(z)$ and $\Psi(\xi)\ge g_F(\xi)>0$. We claim that $|z\Psi(z)|>\xi\Psi(\xi)$. Then $|g_F(z)|>(\xi/|z|)g_F(\xi)$, a contradiction, and
+$A$ is EEP by Lemma \ref{lem:pf}(a).
+
+The polynomial $U$ has degree $4$, $U(\xi)>0$ and $U(-\omega)=-\beta'\le0$. So it has a real zero in $[-\omega,\xi)$. Let $X_0$ be the largest one.
+The other zeros of $U$ have real part at most $0$. First, $\Psi'>0$ on $[0,\infty)$, since the coefficients of $F_K$ are nonnegative and that of $X$
+is at least $c_1+c_2>0$. So $U$ has at most one zero in $[0,\infty)$, it is simple, and it is $X_0$, since $\Psi(\xi)>0$. Second, suppose that
+$U(\zeta)=0$ with $\re\zeta\ge0$ and $\im\zeta>0$. Then $F_K(\zeta)=\beta+\beta'/(\zeta+\omega)$. This is $0$, or it has a positive real part and an
+imaginary part $\le0$. But $F_K(X)=(X+a)(X^2+2\sigma X+e)$ with $a,\sigma,e\ge0$. At $\zeta$ the first factor has an argument in $(0,\pi/2]$ and the
+second one an imaginary part $2\im\zeta(\re\zeta+\sigma)\ge0$. So $F_K(\zeta)=|F_K(\zeta)|e^{i\varphi}$ with $0<\varphi\le3\pi/2$. Hence
+$F_K(\zeta)=0$ and $\beta=\beta'=0$. Then $U=(X+\omega)F_K$, and all its zeros have real part at most $0$. We have shown that $U(X)=(X-X_0)(X+a)q(X)$
+with $a\ge0$ and $q$ as in \eqref{eq:quadratic}. Since $-X_0\le\omega$ and $|z+\kappa|/(\xi+\kappa)$ decreases in $\kappa>-\xi$, we have
+$|z-X_0|/|z+\omega|\ge(\xi-X_0)/(\xi+\omega)$. With $|z+a|\ge\xi+a$ and \eqref{eq:quadratic} this proves the claim.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+The proofs do not use a computation, except for the numbers in the examples. Two Python programs without shared code are ancillary files. The first
+one, \file{verify.py}, works in exact arithmetic. It checks the matrices and the numbers of patterns in this paper and tests random matrices for
+patterns that satisfy the conditions of the theorems. It also builds matrices that are not EEP, as in the proofs, for random patterns that violate
+only (D) and for all patterns of orders $4$ and $5$ that satisfy the conditions on $D$, $S_{ss}$ and $S_{tt}$ in Theorem \ref{thm:small}, but are not
+on its lists. The second one, \file{second\_check.py}, counts the patterns with \eqref{eq:rec} in place of descents and computes $e^{\tau A}$ for
+$\tau$ up to $2^{40}$ with lower and upper bounds. The file \file{orders45.json} contains the lists of orders $4$ and $5$ up to permutations, and
+\file{matrices.json} contains matrices that are not EEP.
+
+\section{Questions}\label{sec:questions}
+
+\begin{question}
+Which sign patterns require EEP if a cluster contains more than one pair node, or if negative entries outside the diagonal have a common index? By
+Theorem \ref{thm:small} the order is at least $6$ in all open cases.
+\end{question}
+
+\begin{question}
+Does every irreducible sign pattern of order at least $2$ that requires EEN also require EEP? By Theorem \ref{thm:main} and \textup{\cite[Corollary
+1.6]{I}} this is true if there is at most one negative entry outside the diagonal or no mixed pair.
+\end{question}
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the
+contents.
+
+\begin{thebibliography}{9}
+\raggedright
+
+\bibitem{ACE}
+M. Archer, M. Catral, C. Erickson, R. Haber, L. Hogben, X. Martinez-Rivera, and A. Ochoa, Potentially eventually exponentially positive sign patterns, \emph{Involve} \textbf{6} (2013), 261-271. \href{https://doi.org/10.2140/involve.2013.6.261}{doi:10.2140/involve.2013.6.261}.
+
+\bibitem{BP}
+A. Berman and R. J. Plemmons, \emph{Nonnegative Matrices in the Mathematical Sciences}, SIAM, Philadelphia, 1994.
+
+\bibitem{EHT}
+E. M. Ellison, L. Hogben, and M. J. Tsatsomeros, Sign patterns that require eventual positivity or require eventual nonnegativity, \emph{Electron. J. Linear Algebra} \textbf{19} (2010), 98-107. \href{https://doi.org/10.13001/1081-3810.1350}{doi:10.13001/1081-3810.1350}.
+
+\bibitem{E}
+C. Erickson, Sign patterns that require eventual exponential nonnegativity, \emph{Electron. J. Linear Algebra} \textbf{30} (2015), 171-195. \href{https://doi.org/10.13001/1081-3810.3027}{doi:10.13001/1081-3810.3027}.
+
+\bibitem{I}
+D. Ireland, A conjecture of Erickson on sign patterns that require eventual exponential nonnegativity, companion paper, December 2026.
+
+\end{thebibliography}
+
+\end{document}

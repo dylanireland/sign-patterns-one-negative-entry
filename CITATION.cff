@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Sign patterns with one negative entry outside the diagonal and eventual exponential positivity"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  A sign pattern requires eventual exponential positivity if for every real matrix A with these signs all entries
+  of exp(tA) are positive for all large t. This repository has a paper that characterizes the patterns with exactly
+  one negative entry outside the diagonal that have this property, for every order, and lists all patterns of
+  orders four and five, and two programs that check the statements on small patterns. Not peer reviewed. The
+  programs are under the MIT License. The paper and the text are under the Creative Commons Attribution 4.0
+  International License (CC BY 4.0).
+keywords:
+  - sign pattern
+  - matrix exponential
+  - eventually exponentially positive matrix
+  - M-matrix
+  - digraph
