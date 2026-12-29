@@ -89,8 +89,8 @@ it does this for every pattern that passes the first conditions.
     python3 second_check.py
 
 This also takes less than a minute. It shares no code with the first program. It counts the patterns in another way and
-computes exp(tA) itself for t up to 2^40, with lower and upper bounds for every entry. Both programs run on GitHub
-after every change. [matrices.json](matrices.json) has matrices that fail.
+computes exp(tA) itself for t up to 2^40, with lower and upper bounds for every entry.
+[matrices.json](matrices.json) has matrices that fail.
 
 The programs only cover small patterns and samples. That the statements hold in general rests on the proofs, which do
 not use them.
