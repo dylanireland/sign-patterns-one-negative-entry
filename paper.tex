@@ -94,7 +94,7 @@ descent needs three bound inner vertices, so by (C) the condition (D) can fail o
 are no descents. This is the family of \cite[Theorem 4.1]{I}.
 
 For example, a path from $s$ to $t$ whose inner vertices are all bound has at most two inner vertices by (D). If it has only one, $a$, then a cycle of
-bound vertices through $a$ has length at most $3$.
+bound inner vertices through $a$ has length at most $3$.
 
 \subsection{Examples}\label{sec:examples}
 
@@ -365,8 +365,9 @@ A cycle of $D''$ that contains a cluster contains a free vertex, since otherwise
 new if there is only one negative entry. Before the proof we give two examples and deduce Theorem \ref{thm:main}.
 
 (1) Let $D$ be a cycle of length $n$, let the diagonal of $S$ be $0$, and let the negative entries of $S$ be at the places $(k,j)$ for $m\ge1$
-pairwise disjoint arcs $(j,k)$ of $D$. Then $D''=D'$ is a cycle with $m$ clusters and $n-2m$ free vertices, and $S$ requires EEP if and only if
-$n\ge3m$.
+pairwise disjoint arcs $(j,k)$ of $D$. If $n=2m$, then there is no single vertex, and $S$ does not require EEP by the first paragraph of
+Section \ref{sec:necessary}. If $n>2m$, then $D''=D'$ is a cycle with $m$ clusters and $n-2m$ free vertices. So in both cases $S$ requires EEP if
+and only if $n\ge3m$.
 
 (2) Let $D$ have the vertices $a_1,t_1,s_1,a_2,t_2,s_2,v$ and the arcs of the cycles $a_1,t_1,s_1$ and $a_2,t_2,s_2$ and $a_1,v,a_2$. Let
 $S_{s_1t_1}=S_{s_2t_2}=-$, let $a_1$ and $a_2$ be bound, and let the other diagonal entries be $0$. Then $D''$ is a cycle with two clusters and one
